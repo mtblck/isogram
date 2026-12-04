@@ -13,40 +13,5 @@
   document.head.appendChild(s)
 })()
 
-/*
- * Page views for mattblack.space/analytics, through the shared counter
- * (mtblck/boards docs/events.md). Sends the project name and, when someone
- * arrives from another site, that site's hostname: never the page, a cookie
- * or an id. Client-side navigations count too. Only on getisogram.com, so dev
- * and previews don't count.
- */
-;(function () {
-  if (location.hostname !== 'getisogram.com' || typeof navigator.sendBeacon !== 'function') return
-  var arrival = true
-  var path = location.pathname
-  function view() {
-    var body = { project: 'isogram', event: 'pageview' }
-    if (arrival) {
-      arrival = false
-      // document.referrer is empty or a whole URL, so this never throws.
-      var ref = document.referrer ? new URL(document.referrer).hostname : ''
-      if (ref !== location.hostname) {
-        body.visit = true
-        body.ref = ref
-      }
-    }
-    navigator.sendBeacon('/_mb/events/', JSON.stringify(body))
-  }
-  function moved() {
-    if (location.pathname === path) return
-    path = location.pathname
-    view()
-  }
-  var push = history.pushState
-  history.pushState = function () {
-    push.apply(this, arguments)
-    moved()
-  }
-  addEventListener('popstate', moved)
-  view()
-})()
+// Counts for mattblack.space (page views, engaged visits, the "used it" events) go through
+// peepless.js, copied from the npm package by tools/site.mjs and loaded by each page.
