@@ -25,6 +25,8 @@ for (const f of ['site.css', 'site.js', 'theme.js', 'analytics.js', 'docs.js', '
 // favicons, app icons and the manifest: brand/dist/icons/ from the brand kit, served from the root
 for (const f of fs.readdirSync(src('icons'))) fs.copyFileSync(src(`icons/${f}`), path.join(out, f))
 write('isogram.js', read('assets/isogram.js'))
+// peepless's drop-in script, from the npm package (a devDependency), so updates come with npm, not by hand
+fs.copyFileSync(createRequire(import.meta.url).resolve('peepless/peepless.js'), path.join(out, 'peepless.js'))
 write('examples.js', examples().map(f => read(`examples/${f}`)).join('\n'))
 const files = skillFiles()
 fs.writeFileSync(path.join(out, 'isogram.skill'), zip(files.map(rel => ({ name: `isogram/${rel}`, data: fs.readFileSync(path.join(ROOT, rel)) }))))

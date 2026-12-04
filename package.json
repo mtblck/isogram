@@ -19,6 +19,7 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "marked": "^18.2.1",
+    "peepless": "1.0.0-rc.2",
     "playwright": "1.65.1"
   }
 }

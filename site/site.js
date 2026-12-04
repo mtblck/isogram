@@ -7,12 +7,12 @@
   var ACCENT = { light: '#2f45e6', dark: '#8e9bff' }
   var pageTheme = function () { return root.dataset.theme === 'dark' ? 'dark' : 'light' }
 
-  // ---- "used it" counts for mattblack.space/analytics (mtblck/boards docs/events.md) ----
-  // Only the event's name is sent, to this site, which vercel.json rewrites to
-  // the shared counter; the CSP stays connect-src 'self'. Never off getisogram.com.
+  // ---- "used it" counts for mattblack.space (mtblck/dashboard docs/events.md) ----
+  // Through peepless.js (loaded by the page), which sends only the event's name, to this site; vercel.json
+  // rewrites it to the shared counter, so the CSP stays connect-src 'self'. It sends nothing off getisogram.com,
+  // from automated browsers or from a device opted out with ?mb-ignore.
   function track(event) {
-    if (location.hostname !== 'getisogram.com' || typeof navigator.sendBeacon !== 'function') return
-    navigator.sendBeacon('/_mb/events/', JSON.stringify({ project: 'isogram', event: event }))
+    if (window.peepless) window.peepless.track(event)
   }
   $$('a[href="/isogram.skill"]').forEach(function (a) { a.addEventListener('click', function () { track('skill_downloaded') }) })
 
