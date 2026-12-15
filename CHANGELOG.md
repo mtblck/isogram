@@ -8,21 +8,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 2026-12-15
+
 ### Added
 
-- Add Vercel Web Analytics page views (#39)
-- Add the isogram brand kit and use it on the site (#49)
+- The isogram brand kit (name, logos, icons) and its use on getisogram.com (#49)
+- getisogram.com counts page views, without cookies (#39)
 
 ### Changed
 
-- Count skill downloads, copies and exports for /analytics (#40)
-- Count page views on the shared counter (#41)
-- Keep angle brackets out of the skill description (#43)
-- Count through peepless (#53)
-
-### Fixed
-
-### Security
+- getisogram.com counts skill downloads, copies and exports, and sends only the event name (#40, #41, #53)
+- The skill's description no longer contains angle brackets (#43)
 
 ## 2026-10-26
 
