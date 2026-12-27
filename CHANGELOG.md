@@ -20,6 +20,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Keep angle brackets out of the skill description (#43)
 - Count through peepless (#53)
 - Claude workflows: apply the fork check to manual runs too (#57)
+- Claude review: full output in private repos only (#58)
 
 ### Fixed
 
