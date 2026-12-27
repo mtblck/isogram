@@ -16,7 +16,7 @@ to review a diagram step by step.
 
 CI and Claude review run on PRs (`.github/workflows/`; playbook in mtblck/boards `docs/ci.md`).
 Open PRs as drafts and mark them ready only when the work is done. Before marking one ready, run
-`/pr-review:review <n>` and fix what it finds; the `pr-review` plugin holds the PR at draft until then.
+`/proofmark:review <n>` and fix what it finds; the Proofmark plugin (`proofmark@mtblck`) holds the PR at draft until then.
 Marking it ready also triggers the Claude review workflow.
 
 ## Load-bearing decisions
