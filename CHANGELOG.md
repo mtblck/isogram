@@ -23,6 +23,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Claude review: full output in private repos only (#58)
 - Switch the review plugin to Proofmark (#59)
 - Run the Dependabot review from Proofmark (#60)
+- Run the Dependabot review read-only, posting its comment from a separate job (#61)
 
 ### Fixed
 
