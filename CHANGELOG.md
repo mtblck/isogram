@@ -24,6 +24,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Switch the review plugin to Proofmark (#59)
 - Run the Dependabot review from Proofmark (#60)
 - Run the Dependabot review read-only, posting its comment from a separate job (#61)
+- Post a Dependabot review only if it is of the PR's head (#62)
 
 ### Fixed
 
